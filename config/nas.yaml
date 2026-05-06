@@ -1,0 +1,31 @@
+brain:
+  heartbeat_interval: 600000  # 10 minutes (NAS is slower)
+  autonomy_level: 0
+
+llm:
+  api_key: "${LLM_API_KEY}"
+  base_url: "${LLM_BASE_URL}"
+  model: "${LLM_MODEL}"
+
+memory:
+  data_dir: "/app/data"
+  memory_dir: "/app/memory"
+  working_memory_ttl: 7200000   # 2 hours (slower NAS)
+  working_memory_max: 50        # Less memory pressure
+  episodic_retention_days: 60   # Less storage on NAS
+  semantic_retention_days: 180
+  procedural_retention_days: 0
+
+feishu:
+  app_id: "${FEISHU_APP_ID}"
+  app_secret: "${FEISHU_APP_SECRET}"
+
+trust:
+  initial_level: 0
+
+logging:
+  level: "info"
+
+server:
+  port: 3000
+  host: "0.0.0.0"

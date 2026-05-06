@@ -1,0 +1,38 @@
+brain:
+  heartbeat_interval: 300000  # 5 minutes in ms
+  autonomy_level: 0           # Start at Level 0 (observe only)
+
+llm:
+  api_key: "${LLM_API_KEY}"
+  base_url: "${LLM_BASE_URL}"
+  model: "${LLM_MODEL}"
+
+memory:
+  data_dir: "/app/data"
+  memory_dir: "/app/memory"
+  working_memory_ttl: 3600000   # 1 hour
+  working_memory_max: 100
+  episodic_retention_days: 90
+  semantic_retention_days: 365
+  procedural_retention_days: 0   # Never expire skills
+
+feishu:
+  app_id: "${FEISHU_APP_ID}"
+  app_secret: "${FEISHU_APP_SECRET}"
+
+trust:
+  initial_level: 0
+  advancement_thresholds:
+    level_1: 50     # successful observations needed
+    level_2: 100    # successful suggestions needed
+    level_3: 200    # successful autonomous actions needed
+  demotion_on_failure: true
+  failure_penalty: 5  # trust points lost per failure
+
+logging:
+  level: "info"
+  format: "json"
+
+server:
+  port: 3000
+  host: "0.0.0.0"

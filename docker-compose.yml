@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  brain:
+    build: .
+    container_name: autonomous-brain
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - brain-memory:/app/memory
+      - brain-data:/app/data
+      - ./config/nas.yaml:/app/config/nas.yaml:ro
+    environment:
+      - NODE_ENV=production
+      - BRAIN_CONFIG=/app/config/nas.yaml
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o}
+      - FEISHU_APP_ID=${FEISHU_APP_ID}
+      - FEISHU_APP_SECRET=${FEISHU_APP_SECRET}
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+        reservations:
+          memory: 256M
+          cpus: "0.5"
+
+volumes:
+  brain-memory:
+  brain-data:
